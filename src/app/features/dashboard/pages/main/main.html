@@ -1,0 +1,40 @@
+<div class="dashboard-root">
+  <app-header></app-header>
+
+  <div class="dashboard-container">
+    <main class="dashboard-main">
+      <section class="welcome">
+        <h2>Bem-vindo ao Sistema de Gestão Hospitalar</h2>
+        <p>
+          Aqui você acessa os principais módulos do SGHSS: cadastro de
+          pacientes, agenda de consultas e visão geral dos serviços de saúde.
+        </p>
+      </section>
+
+      <section class="cards-grid">
+        <a class="dashboard-card" [routerLink]="['/patients']">
+          <h3>Pacientes</h3>
+          <p>Consultar e cadastrar pacientes da rede VidaPlus.</p>
+          <span class="card-tag">Desenvolvido</span>
+        </a>
+
+        <a class="dashboard-card" [routerLink]="['/appointments']">
+          <h3>Agendamentos</h3>
+          <p>Gerenciar consultas presenciais e teleatendimentos.</p>
+          <span class="card-tag">Desenvolvido</span>
+        </a>
+
+        <div class="dashboard-card disabled">
+          <h3>Relatórios</h3>
+          <p>Indicadores assistenciais e administrativos.</p>
+          <span class="card-tag">Futuro incremento</span>
+        </div>
+      </section>
+    </main>
+
+    <footer class="dashboard-footer">
+      <span>Protótipo acadêmico do SGHSS - Projeto de Desenvolvimento
+        Front-end</span>
+    </footer>
+  </div>
+</div>

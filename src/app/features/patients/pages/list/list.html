@@ -1,0 +1,46 @@
+<app-header></app-header>
+<div class="patients-container">
+  <header class="patients-header">
+    <div>
+      <h1>Pacientes</h1>
+      <p>Consulta e gerenciamento de pacientes da rede VidaPlus.</p>
+    </div>
+
+    <div class="patients-actions">
+      <button class="secondary" type="button" (click)="goToDashboard()">
+        Voltar ao painel
+      </button>
+
+      <button class="primary" type="button" (click)="onCreatePatient()">
+        Cadastrar paciente
+      </button>
+    </div>
+  </header>
+
+  <section class="patients-table-wrapper">
+    <table class="patients-table">
+      <thead>
+        <tr>
+          <th>Nome</th>
+          <th>CPF</th>
+          <th>Data de nascimento</th>
+          <th>Telefone</th>
+          <th>E-mail</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let p of patients">
+          <td>{{ p.name }}</td>
+          <td>{{ p.cpf }}</td>
+          <td>{{ p.birthDate | date : 'dd/MM/yyyy' }}</td>
+          <td>{{ p.phone }}</td>
+          <td>{{ p.email }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <p class="hint">
+      * Dados fictícios para fins de protótipo acadêmico do SGHSS.
+    </p>
+  </section>
+</div>

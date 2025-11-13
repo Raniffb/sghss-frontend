@@ -1,0 +1,80 @@
+<app-header></app-header>
+<div class="patient-form-container">
+  <header class="patient-form-header">
+    <div>
+      <h1>Cadastrar paciente</h1>
+      <p>Registro de paciente na rede VidaPlus.</p>
+    </div>
+
+    <button class="ghost" type="button" (click)="onCancel()">
+      Voltar para lista
+    </button>
+  </header>
+
+  <section class="patient-form-card">
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        <div class="form-field" [class.invalid]="name?.invalid && name?.touched">
+          <label for="name">Nome completo</label>
+          <input id="name" type="text" formControlName="name" placeholder="Ex: Ana Paula Ribeiro" />
+          <small *ngIf="name?.hasError('required') && name?.touched">
+            Informe o nome.
+          </small>
+          <small *ngIf="name?.hasError('minlength') && name?.touched">
+            O nome deve ter pelo menos 3 caracteres.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="cpf?.invalid && cpf?.touched">
+          <label for="cpf">CPF</label>
+          <input id="cpf" type="text" formControlName="cpf" placeholder="000.000.000-00" />
+          <small *ngIf="cpf?.hasError('required') && cpf?.touched">
+            Informe o CPF.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="birthDate?.invalid && birthDate?.touched">
+          <label for="birthDate">Data de nascimento</label>
+          <input id="birthDate" type="date" formControlName="birthDate" />
+          <small *ngIf="birthDate?.hasError('required') && birthDate?.touched">
+            Informe a data de nascimento.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="phone?.invalid && phone?.touched">
+          <label for="phone">Telefone</label>
+          <input id="phone" type="tel" formControlName="phone" placeholder="(92) 99999-0000" />
+          <small *ngIf="phone?.hasError('required') && phone?.touched">
+            Informe o telefone.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="email?.invalid && email?.touched">
+          <label for="email">E-mail</label>
+          <input id="email" type="email" formControlName="email" placeholder="ex: paciente@exemplo.com" />
+          <small *ngIf="email?.hasError('required') && email?.touched">
+            Informe o e-mail.
+          </small>
+          <small *ngIf="email?.hasError('email') && email?.touched">
+            Formato de e-mail inválido.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="button" class="secondary" (click)="onCancel()" [disabled]="isSubmitting">
+          Cancelar
+        </button>
+
+        <button type="submit" [disabled]="form.invalid || isSubmitting">
+          Salvar paciente
+        </button>
+      </div>
+
+      <p class="hint">
+        * Este formulário faz parte do protótipo acadêmico do SGHSS desenvolvido
+        na disciplina de Projetos.
+      </p>
+    </form>
+  </section>
+</div>

@@ -1,0 +1,48 @@
+<div class="login-container">
+  <div class="login-card">
+    <div class="login-brand">
+      <h1>VidaPlus</h1>
+      <p>Sistema de Gestão Hospitalar e Serviços de Saúde (SGHSS)</p>
+    </div>
+
+    <form class="login-form" [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <h2>Acesso ao sistema</h2>
+
+      <div class="form-field" [class.invalid]="email?.invalid && email?.touched">
+        <label for="email">E-mail institucional</label>
+        <input id="email" type="email" formControlName="email" placeholder="ex: medico@vidaplus.com" />
+        <small *ngIf="email?.hasError('required') && email?.touched">
+          Informe o e-mail.
+        </small>
+        <small *ngIf="email?.hasError('email') && email?.touched">
+          Formato de e-mail inválido.
+        </small>
+      </div>
+
+      <div class="form-field" [class.invalid]="password?.invalid && password?.touched">
+        <label for="password">Senha</label>
+        <input id="password" type="password" formControlName="password" placeholder="Sua senha de acesso" />
+        <small *ngIf="password?.hasError('required') && password?.touched">
+          Informe a senha.
+        </small>
+        <small *ngIf="password?.hasError('minlength') && password?.touched">
+          A senha deve ter ao menos 6 caracteres.
+        </small>
+      </div>
+
+      <div class="form-footer">
+        <button type="submit" [disabled]="form.invalid || isSubmitting">
+          Entrar
+        </button>
+      </div>
+
+      <p class="login-hint">
+        * Protótipo acadêmico do SGHSS para a disciplina de Projetos.
+      </p>
+
+      <p class="login-error" *ngIf="loginError">
+        {{ loginError }}
+      </p>
+    </form>
+  </div>
+</div>

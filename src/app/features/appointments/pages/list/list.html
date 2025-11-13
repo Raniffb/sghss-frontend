@@ -1,0 +1,101 @@
+<app-header></app-header>
+<div class="appointments-container">
+  <header class="appointments-header">
+    <div>
+      <h1>Agendamentos</h1>
+      <p>
+        Gestão de consultas presenciais e teleatendimentos na rede VidaPlus.
+      </p>
+    </div>
+
+    <button class="secondary" type="button" (click)="goToDashboard()">
+      Voltar ao painel
+    </button>
+  </header>
+
+  <section class="appointments-form-card">
+    <h2>Novo agendamento</h2>
+
+    <form [formGroup]="form" (ngSubmit)="onSubmit()" novalidate>
+      <div class="form-grid">
+        <div class="form-field" [class.invalid]="patientName?.invalid && patientName?.touched">
+          <label for="patientName">Paciente</label>
+          <input id="patientName" type="text" formControlName="patientName" placeholder="Nome do paciente" />
+          <small *ngIf="patientName?.hasError('required') && patientName?.touched">
+            Informe o nome do paciente.
+          </small>
+          <small *ngIf="patientName?.hasError('minlength') && patientName?.touched">
+            O nome deve ter pelo menos 3 caracteres.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="date?.invalid && date?.touched">
+          <label for="date">Data</label>
+          <input id="date" type="date" formControlName="date" />
+          <small *ngIf="date?.hasError('required') && date?.touched">
+            Informe a data da consulta.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="time?.invalid && time?.touched">
+          <label for="time">Horário</label>
+          <input id="time" type="time" formControlName="time" />
+          <small *ngIf="time?.hasError('required') && time?.touched">
+            Informe o horário da consulta.
+          </small>
+        </div>
+
+        <div class="form-field" [class.invalid]="type?.invalid && type?.touched">
+          <label for="type">Tipo de atendimento</label>
+          <select id="type" formControlName="type">
+            <option value="Presencial">Presencial</option>
+            <option value="Telemedicina">Telemedicina</option>
+          </select>
+          <small *ngIf="type?.hasError('required') && type?.touched">
+            Selecione o tipo de atendimento.
+          </small>
+        </div>
+      </div>
+
+      <div class="form-actions">
+        <button type="submit" [disabled]="form.invalid || isSubmitting">
+          Salvar agendamento
+        </button>
+      </div>
+
+      <p class="hint">
+        * Os agendamentos são armazenados apenas em memória neste protótipo
+        acadêmico.
+      </p>
+    </form>
+  </section>
+
+  <section class="appointments-table-card">
+    <h2>Agenda de consultas</h2>
+
+    <table class="appointments-table" *ngIf="appointments.length; else empty">
+      <thead>
+        <tr>
+          <th>Paciente</th>
+          <th>Data</th>
+          <th>Horário</th>
+          <th>Tipo</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr *ngFor="let a of appointments">
+          <td>{{ a.patientName }}</td>
+          <td>{{ a.date | date : 'dd/MM/yyyy' }}</td>
+          <td>{{ a.time }}</td>
+          <td>{{ a.type }}</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <ng-template #empty>
+      <p class="empty">
+        Nenhum agendamento cadastrado até o momento neste protótipo.
+      </p>
+    </ng-template>
+  </section>
+</div>
